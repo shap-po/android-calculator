@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="button" parent="Widget.MaterialComponents.ExtendedFloatingActionButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:backgroundTint">#00BCD4</item>
+    </style>
+    <style name="button2" parent="button">
+        <item name="android:backgroundTint">#FF9800</item>
+    </style>
+    <style name="button3" parent="button">
+        <item name="android:backgroundTint">#F44336</item>
+    </style>
+</resources>
