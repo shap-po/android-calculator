@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.databinding.DataBindingUtil
 import com.github.shap_po.calculator.databinding.ActivityMainBinding
 import kotlin.math.cos
 import kotlin.math.pow
@@ -14,7 +13,7 @@ import kotlin.math.tan
 
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
-    lateinit var binding: ActivityMainBinding;
+    lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,7 +60,7 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                     val result = eval(expression)
                     val resultStr = result.toString().removeSuffix(".0")
                     binding.result.text = resultStr
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     binding.result.text = "Error"
                 }
             }
