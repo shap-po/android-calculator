@@ -3,8 +3,10 @@ package com.github.shap_po.calculator
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.github.shap_po.calculator.databinding.ActivityMainBinding
+import kotlin.getValue
 import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
@@ -14,6 +16,7 @@ import kotlin.math.tan
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var binding: ActivityMainBinding
+    val viewModel by viewModels<MainViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,31 +49,38 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         for (button in buttons) {
             button.setOnClickListener(this)
         }
+
+        viewModel.resultLiveData.observe(this) {
+            binding.result.text = it
+        }
     }
 
     override fun onClick(view: View?) {
         val button = view as? Button ?: return
 
         when (button) {
-            binding.buttonClear -> binding.result.text = ""
-            binding.buttonDel -> binding.result.text = binding.result.text.dropLast(1)
+            binding.buttonClear -> viewModel.resultLiveData.value = ""
+            binding.buttonDel -> viewModel.resultLiveData.value =
+                viewModel.resultLiveData.value?.dropLast(1)
+
             binding.buttonEq -> {
-                val expression = binding.result.text.toString()
+                val expression = viewModel.resultLiveData.value ?: ""
                 try {
                     val result = eval(expression)
                     val resultStr = result.toString().removeSuffix(".0")
-                    binding.result.text = resultStr
+                    viewModel.resultLiveData.value = resultStr
                 } catch (_: Exception) {
-                    binding.result.text = "Error"
+                    viewModel.resultLiveData.value = "Error"
                 }
             }
 
             else -> {
-                val expression = binding.result.text.toString()
+                var expression = viewModel.resultLiveData.value
                 if (expression == "Error" || expression == "0") {
-                    binding.result.text = ""
+                    expression = ""
                 }
-                binding.result.append(button.text.toString())
+                expression += button.text.toString()
+                viewModel.resultLiveData.value = expression
             }
         }
     }
